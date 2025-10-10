@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Репетитор по математике и информатике — Максим Храмцов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подготовка к ЕГЭ/ОГЭ по математике и информатике. Индивидуальные занятия онлайн.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* --------- CSS VARS & RESET --------- */
+    :root{
+      --bg: #0b0d12;
+      --surface: #11141b;
+      --elev: #171b24;
+      --text: #e6e9ef;
+      --muted:#a3adbd;
+      --primary:#7aa2ff;
+      --primary-2:#4f7cff;
+      --accent:#22d3ee;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --border: rgba(255,255,255,.08);
+      --ring: rgba(124,171,255,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --radius-sm:10px;
+      --container: min(1120px, 92vw);
+    }
+    :root.light{
+      --bg:#f7f9fc; --surface:#ffffff; --elev:#ffffff;
+      --text:#17212f; --muted:#475569;
+      --primary:#3b82f6; --primary-2:#2563eb;
+      --border: rgba(2,6,23,.08);
+      --ring: rgba(59,130,246,.25);
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      color:var(--text); background:radial-gradient(1200px 800px at 80% -20%, rgba(79,124,255,.18), transparent 60%),
+                         radial-gradient(900px 600px at 10% -10%, rgba(34,211,238,.12), transparent 50%),
+                         var(--bg);
+      line-height:1.6; letter-spacing:.1px;
+    }
+    img{max-width:100%; display:block}
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{width:var(--container); margin-inline:auto; padding-inline: clamp(12px, 2vw, 24px)}
+    .btn{
+      display:inline-flex; align-items:center; gap:.6rem; border:1px solid var(--border);
+      padding:.85rem 1.1rem; border-radius:12px; background:linear-gradient(180deg, var(--primary), var(--primary-2));
+      color:#fff; font-weight:700; letter-spacing:.2px; box-shadow: var(--shadow);
+      transition: transform .15s ease, box-shadow .2s ease; will-change: transform;
+    }
+    .btn:hover{transform: translateY(-2px)}
+    .btn.outline{background:transparent; color:var(--text); border-color:var(--border)}
+    .btn.outline:hover{box-shadow:0 0 0 6px var(--ring)}
+    .badge{
+      display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .6rem; border-radius:999px;
+      border:1px solid var(--border); background:linear-gradient(180deg, transparent, rgba(255,255,255,.04));
+      color:var(--muted); font-size:.86rem;
+    }
+
+    /* --------- HEADER --------- */
+    header{
+      position:sticky; top:0; z-index:40; backdrop-filter:saturate(1.2) blur(10px);
+      background: color-mix(in oklab, var(--bg) 88%, transparent);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:1rem; height:64px;
+    }
+    .brand{display:flex; align-items:center; gap:.8rem; font-weight:800; font-size:1.05rem; letter-spacing:.4px}
+    .logo{
+      width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+      background:linear-gradient(135deg, var(--primary), var(--accent));
+      color:#0b0d12; font-weight:900;
+    }
+    .menu{display:flex; gap:1.1rem}
+    .menu a{color:var(--muted); font-weight:600}
+    .menu a:hover{color:var(--text)}
+    .right{display:flex; align-items:center; gap:.6rem}
+    .toggle{
+      border:1px solid var(--border); background:var(--surface); color:var(--muted);
+      width:40px; height:40px; border-radius:10px; display:grid; place-items:center; cursor:pointer;
+    }
+
+    /* --------- HERO --------- */
+    .hero{padding: clamp(48px, 8vw, 96px) 0}
+    .hero-grid{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 48px); align-items:center;
+    }
+    .headline{
+      font-size: clamp(28px, 5vw, 56px); font-weight:800; line-height:1.05;
+      letter-spacing: -.02em;
+    }
+    .sub{color:var(--muted); font-size: clamp(16px, 2.1vw, 18px); margin-top:14px}
+    .cta{display:flex; gap:.8rem; flex-wrap:wrap; margin-top:22px}
+    .hero-card{
+      border:1px solid var(--border); background:linear-gradient(180deg, var(--surface), color-mix(in oklab, var(--surface) 70%, #000 30%));
+      border-radius: var(--radius); padding: clamp(18px, 2.4vw, 28px);
+      box-shadow: var(--shadow);
+    }
+    .stats{display:flex; gap:20px; flex-wrap:wrap; margin-top:14px}
+    .stat{min-width:140px}
+    .stat b{display:block; font-size: clamp(20px, 3.2vw, 28px)}
+    .hero-illus{
+      border:1px solid var(--border); background:
+        conic-gradient(from 0deg at 50% 50%, color-mix(in oklab, var(--primary) 60%, transparent) 0 25%,
+        color-mix(in oklab, var(--accent) 50%, transparent) 0 50%,
+        color-mix(in oklab, #10b981 40%, transparent) 0 75%, transparent 0 100%),
+        var(--elev);
+      border-radius: var(--radius); aspect-ratio: 4/3; position:relative; overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    .mesh{
+      position:absolute; inset:0; background:
+        radial-gradient(120px 80px at 18% 20%, rgba(255,255,255,.08), transparent 60%),
+        radial-gradient(160px 100px at 80% 30%, rgba(124,171,255,.25), transparent 60%),
+        radial-gradient(200px 120px at 50% 80%, rgba(34,211,238,.22), transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    /* --------- SECTIONS --------- */
+    section{scroll-margin-top:84px}
+    .section{padding: clamp(48px, 7vw, 84px) 0}
+    .title{font-size: clamp(22px, 3.4vw, 36px); font-weight:800; letter-spacing:-.02em; margin-bottom:22px}
+    .muted{color:var(--muted)}
+    .grid{display:grid; gap:18px}
+    .cards{grid-template-columns: repeat(12, minmax(0,1fr))}
+    .card{
+      grid-column: span 4; border:1px solid var(--border); border-radius:16px; padding:20px;
+      background:linear-gradient(180deg, var(--surface), color-mix(in oklab, var(--surface) 75%, #000 25%));
+      transition:.2s transform ease, .25s box-shadow ease; box-shadow: var(--shadow);
+    }
+    .card:hover{transform:translateY(-4px)}
+    .card h3{margin:6px 0 6px}
+    .chip{display:inline-flex; align-items:center; gap:.5rem; font-size:.85rem; color:var(--muted)}
+    .list{margin:10px 0 0 0; padding-left:18px}
+    .list li{margin:.3rem 0}
+
+    /* Two per row on tablets, one on mobile */
+    @media (max-width: 980px){ .hero-grid{grid-template-columns:1fr} .card{grid-column: span 6} }
+    @media (max-width: 680px){ .menu{display:none} .card{grid-column: span 12} }
+
+    /* --------- PRICING --------- */
+    .pricing{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px}
+    .price{
+      border:1px solid var(--border); border-radius:16px; padding:22px; background:var(--surface); box-shadow: var(--shadow);
+    }
+    .price .head{display:flex; align-items:baseline; justify-content:space-between}
+    .price .num{font-size: clamp(22px, 3.2vw, 30px); font-weight:800}
+    .price ul{margin:12px 0 0 18px}
+    .price .cta{margin-top:14px}
+    @media (max-width:900px){ .pricing{grid-template-columns:1fr} }
+
+    /* --------- FAQ --------- */
+    details{
+      border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:var(--surface);
+    }
+    details+details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700}
+    details[open]{box-shadow:0 0 0 6px var(--ring)}
+
+    /* --------- CONTACT --------- */
+    form{
+      display:grid; grid-template-columns: repeat(2, 1fr); gap:14px;
+      border:1px solid var(--border); border-radius:16px; padding:18px; background:var(--surface);
+    }
+    form .full{grid-column:1/-1}
+    label{font-size:.9rem; color:var(--muted)}
+    input,select,textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border);
+      background:var(--elev); color:var(--text); outline:none;
+    }input:focus,select:focus,textarea:focus{box-shadow:0 0 0 6px var(--ring); border-color:transparent}
+    textarea{min-height:120px; resize:vertical}
+
+    /* --------- FOOTER --------- */
+    footer{border-top:1px solid var(--border); padding:28px 0; color:var(--muted); text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">Mx</div>
+        <span>Максим Храмцов • Репетитор</span>
+      </div>
+      <nav class="menu" aria-label="Основная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#services">Услуги</a>
+        <a href="#results">Результаты</a>
+        <a href="#pricing">Цены</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div class="right">
+        <button class="toggle" id="theme" aria-label="Переключить тему">☾</button>
+        <a class="btn" href="#contact">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">ЕГЭ / ОГЭ • Индивидуально • Онлайн</span>
+        <h1 class="headline">Математика и информатика <br>без стресса — с результатом</h1>
+        <p class="sub">Готовлю к ЕГЭ/ОГЭ, подтягиваю базу и алгоритмику. Понятные объяснения, индивидуальный план, контроль прогресса.</p>
+        <div class="cta">
+          <a class="btn" href="#pricing">Посмотреть цены</a>
+          <a class="btn outline" href="#results">Работы и отзывы</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>6+ лет</b><span class="muted">опыта</span></div>
+          <div class="stat"><b>120+ учеников</b><span class="muted">прошли курс</span></div>
+          <div class="stat"><b>82–96</b><span class="muted">средний балл ЕГЭ</span></div>
+        </div>
+        <div class="hero-card" style="margin-top:18px">
+          <span class="chip">Индивидуальные цели • Диагностика • Отчёт родителям</span>
+        </div>
+      </div>
+      <div class="hero-illus" aria-hidden="true">
+        <div class="mesh"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section container">
+    <h2 class="title">Обо мне</h2>
+    <p class="muted">Старший репетитор по математике и информатике. Готовлю к ЕГЭ/ОГЭ, олимпиадам, помогаю построить фундамент и уверенность. Работаю по FSD-подходу к учебному плану: от базовых навыков к задачам повышенной сложности.</p>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section container">
+    <h2 class="title">Услуги</h2>
+    <div class="grid cards">
+      <div class="card">
+        <span class="chip">Математика</span>
+        <h3>ЕГЭ / ОГЭ, алгебра, геометрия</h3>
+        <ul class="list">
+          <li>Разбор тем и типовых задач</li>
+          <li>Авторские тренажёры и ДЗ</li>
+          <li>Пробники раз в 2–3 недели</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="chip">Информатика</span>
+        <h3>ЕГЭ, алгоритмы, программирование</h3>
+        <ul class="list">
+          <li>Разбор 1–27 заданий ЕГЭ</li>
+          <li>Базы данных, Python/C++ основы</li>
+          <li>Алгоритмика и подготовка к олимпиадам</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="chip">Онлайн</span>
+        <h3>Удобные занятия и отчёты</h3>
+        <ul class="list">
+          <li>Записи уроков и конспекты</li>
+          <li>Прозрачный прогресс для родителей</li>
+          <li>Гибкое расписание</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS + REVIEWS -->
+  <section id="results" class="section container">
+    <h2 class="title">Результаты и отзывы</h2>
+    <div class="grid cards">
+      <div class="card">
+        <span class="chip">ЕГЭ 2024</span>
+        <h3>3 ученика — 90+, ещё 7 — 80+</h3>
+        <p class="muted">Индивидуальные планы + системная практика по слабым темам.</p>
+      </div>
+      <div class="card">
+        <span class="chip">ОГЭ</span>
+        <h3>Переход с “3” на уверенную “4/5”</h3><div class="container">© 2025 Максим Храмцов • Репетитор по математике и информатике</div>
+        <p class="muted">За 3–4 месяца плотной работы с тренажёрами и мини-проверками.</p>
+      </div>
+      <div class="card">
+        <span class="chip">Отзывы</span>
+        <p style="font-style:italic">«Подняли математику до 86 баллов. Понятные объяснения, структура и поддержка.» — Анастасия, 11 класс</p>
+        <p style="font-style:italic">«Сын сдал ОГЭ на 5. Спасибо за системность и дисциплину!» — Ольга, мама</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section container">
+    <h2 class="title">Цены</h2>
+    <div class="pricing">
+      <div class="price">
+        <div class="head">
+          <h3>Старт</h3>
+          <div class="num">1 500 ₽ / 60 мин</div>
+        </div>
+        <ul>
+          <li>Диагностика + план</li>
+          <li>Домашние задания</li>
+          <li>Поддержка в мессенджере</li>
+        </ul>
+        <div class="cta"><a class="btn outline" href="#contact">Записаться</a></div>
+      </div>
+      <div class="price" style="outline:3px solid color-mix(in oklab, var(--primary) 35%, transparent);">
+        <div class="head">
+          <h3>Прогресс</h3>
+          <div class="num">2 700 ₽ / 90 мин</div>
+        </div>
+        <ul>
+          <li>Глубокий разбор тем</li>
+          <li>Пробники раз в 2 недели</li>
+          <li>Отчёт по прогрессу</li>
+        </ul>
+        <div class="cta"><a class="btn" href="#contact">Выбрать</a></div>
+      </div>
+      <div class="price">
+        <div class="head">
+          <h3>Интенсив</h3>
+          <div class="num">пакет от 10 занятий</div>
+        </div>
+        <ul>
+          <li>Готовим к сроку и цели</li>
+          <li>Личные материалы</li>
+          <li>Приоритетные слоты</li>
+        </ul>
+        <div class="cta"><a class="btn outline" href="#contact">Узнать детали</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container">
+    <h2 class="title">FAQ</h2>
+    <details>
+      <summary>Как проходит первое занятие?</summary>
+      <p class="muted">Лёгкая диагностика, постановка цели, план до экзамена/четверти. В конце — рекомендации и домашнее.</p>
+    </details>
+    <details>
+      <summary>Можно ли заниматься онлайн?</summary>
+      <p class="muted">Да. Использую доску, отправляю записи и конспекты после занятия.</p>
+    </details>
+    <details>
+      <summary>Какой минимальный срок, чтобы увидеть прогресс?</summary>
+      <p class="muted">Обычно 3–5 недель при 1–2 занятиях в неделю + выполнение ДЗ.</p>
+    </details>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section container">
+    <h2 class="title">Записаться на занятие</h2>
+    <form onsubmit="event.preventDefault(); alert('Спасибо! Я свяжусь с вами в ближайшее время.');">
+      <div class="full">
+        <label>Ваше имя</label>
+        <input type="text" name="name" placeholder="Иван / Родитель ученика" required>
+      </div>
+      <div>
+        <label>Класс</label>
+        <input type="text" name="grade" placeholder="8, 9, 10, 11">
+      </div>
+      <div>
+        <label>Предмет</label>
+        <select name="subject">
+          <option>Математика (ЕГЭ/ОГЭ)</option>
+          <option>Математика (школьная программа)</option>
+          <option>Информатика (ЕГЭ/ОГЭ)</option>
+          <option>Алгоритмы / основы программирования</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>Когда удобно</label>
+        <input type="text" name="time" placeholder="Например: вт/чт после 17:00">
+      </div>
+      <div class="full">
+        <label>Комментарий</label>
+        <textarea name="message" placeholder="Цель, сроки, сложные темы…"></textarea>
+      </div>
+      <div class="full" style="display:flex; gap:10px; flex-wrap:wrap">
+        <button class="btn" type="submit">Отправить</button>
+        <a class="btn outline" href="mailto:tutor@example.com">Написать на почту</a>
+        <a class="btn outline" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+
+  <script>
+    // Тема (тёмная/светлая) с сохранением в localStorage
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('theme');
+      const saved = localStorage.getItem('theme');
+      if(saved === 'light') root.classList.add('light');
+      btn.textContent = root.classList.contains('light') ? '☾' : '☀︎';
+      btn.addEventListener('click', () => {
+        root.classList.toggle('light');
+        const light = root.classList.contains('light');
+        localStorage.setItem('theme', light ? 'light' : 'dark');
+        btn.textContent = light ? '☾' : '☀︎';
+      });
+    })();
+  </script>
+</body>
+</html>
